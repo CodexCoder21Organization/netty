@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/CodexCoder21Organization/netty/commit/b281511e924c5c1370698569b90db8c65c7fe0db",
+  "coordinate": "io.netty:netty-transport:4.2.10.3-codexcoder21-auto-read",
+  "tests": 25,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "retries": 0,
+  "files": {
+    "netty-transport-4.2.10.3-codexcoder21-auto-read.jar": "ba092eca352f5956bc3582f6fb8eec81139a33f73e0381157a7323e1c4d859b5",
+    "netty-transport-4.2.10.3-codexcoder21-auto-read.pom": "4b8fc6fb4f39b2eeba1e27ea3a53fc1b6aa1f2f01dd05a421386e18c4101d83b"
+  }
+}

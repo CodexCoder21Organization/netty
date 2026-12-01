@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="io.netty.channel.DefaultChannelPipelineAutoReadTest" time="0.303" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="activeReregistrationCanLeaveAutomaticReadsToTheChannel" classname="io.netty.channel.DefaultChannelPipelineAutoReadTest" time="0.231" />
+  <testcase name="readCompleteCanLeaveAutomaticReadsToTheChannel" classname="io.netty.channel.DefaultChannelPipelineAutoReadTest" time="0.054" />
+  <testcase name="explicitChannelAndContextReadsRemainAvailableWhenPaused" classname="io.netty.channel.DefaultChannelPipelineAutoReadTest" time="0.004" />
+  <testcase name="activationCanLeaveAutomaticReadsToTheChannel" classname="io.netty.channel.DefaultChannelPipelineAutoReadTest" time="0.006" />
+</testsuite>

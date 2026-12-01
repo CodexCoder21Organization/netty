@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="io.netty.channel.nio.NioEventLoopTest" time="4.893" tests="16" errors="0" skipped="0" failures="0">
+  <testcase name="testReregister" classname="io.netty.channel.nio.NioEventLoopTest" time="0.038" />
+  <testcase name="testShutdownGracefullyNoQuietPeriod" classname="io.netty.channel.nio.NioEventLoopTest" time="0.011" />
+  <testcase name="testReregisterOnChannelHandlerContext(DeregisterMethod)[1]" classname="io.netty.channel.nio.NioEventLoopTest" time="0.068" />
+  <testcase name="testReregisterOnChannelHandlerContext(DeregisterMethod)[2]" classname="io.netty.channel.nio.NioEventLoopTest" time="0.024" />
+  <testcase name="testReregisterOnChannelHandlerContext(DeregisterMethod)[3]" classname="io.netty.channel.nio.NioEventLoopTest" time="0.025" />
+  <testcase name="testReregisterOnChannelHandlerContext(DeregisterMethod)[4]" classname="io.netty.channel.nio.NioEventLoopTest" time="0.016" />
+  <testcase name="testShutdownFromTaskClosesRegisteredChannel" classname="io.netty.channel.nio.NioEventLoopTest" time="0.003" />
+  <testcase name="testShutdownFromCloseListenerClosesOtherChannel" classname="io.netty.channel.nio.NioEventLoopTest" time="0.001" />
+  <testcase name="testChannelsRegistered" classname="io.netty.channel.nio.NioEventLoopTest" time="0.007" />
+  <testcase name="testShutdownHookRegistrationClosesChannel" classname="io.netty.channel.nio.NioEventLoopTest" time="0.003" />
+  <testcase name="testTaskRemovalOnShutdownThrowsNoUnsupportedOperationException" classname="io.netty.channel.nio.NioEventLoopTest" time="0.561" />
+  <testcase name="testInterruptEventLoopThread" classname="io.netty.channel.nio.NioEventLoopTest" time="2.007" />
+  <testcase name="testRebuildSelector" classname="io.netty.channel.nio.NioEventLoopTest" time="0.007" />
+  <testcase name="testRebuildSelectorOnIOException" classname="io.netty.channel.nio.NioEventLoopTest" time="1.011">
+    </testcase>
+  <testcase name="testScheduleBigDelayNotOverflow" classname="io.netty.channel.nio.NioEventLoopTest" time="1.004" />
+  <testcase name="testSelectableChannel" classname="io.netty.channel.nio.NioEventLoopTest" time="0.006" />
+</testsuite>

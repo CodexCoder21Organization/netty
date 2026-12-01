@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="io.netty.channel.nio.NioShutdownReentryTest" time="1.171" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="closeListenersRegisteringMoreChannelsCannotLeaveAcceptedChannelsOpen" classname="io.netty.channel.nio.NioShutdownReentryTest" time="0.544" />
+  <testcase name="closeListenerCanStillRegisterAChannelOnALiveLoop" classname="io.netty.channel.nio.NioShutdownReentryTest" time="0.006" />
+  <testcase name="registrationAfterTerminationIsRejectedAndClosed" classname="io.netty.channel.nio.NioShutdownReentryTest" time="0.022">
+    </testcase>
+  <testcase name="unregisterCallbacksRegisteringMoreChannelsCannotLeaveRegistrationsBehind" classname="io.netty.channel.nio.NioShutdownReentryTest" time="0.013" />
+  <testcase name="immediateShutdownRejectsReentrantRegistration" classname="io.netty.channel.nio.NioShutdownReentryTest" time="0.003" />
+</testsuite>
