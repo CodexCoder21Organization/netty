@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.libp2p.mux.mplex.MplexHandlerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:21:36.073Z" hostname="95a81c02f568" time="0.287">
+  <properties/>
+  <testcase name="closingParentReleasesPausedChildPayload()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.19"/>
+  <testcase name="remoteEndWaitsForPausedDataEvenAfterLocalDisconnect()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.014"/>
+  <testcase name="closingParentReleasesEveryPausedChildPayload()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.001"/>
+  <testcase name="closingPausedChildReleasesUndeliveredPayloadAndRestoresParentReads()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.001"/>
+  <testcase name="pausingAndResumingChildPreservesAnAlreadyPausedParent()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.002"/>
+  <testcase name="crossThreadPauseAllowsOnlyTheAlreadyInFlightPayload()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.008"/>
+  <testcase name="childChannelPausesInboundDeliveryUntilAutoReadResumes()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.02"/>
+  <testcase name="pausedChildStopsParentReadsUntilEveryPausedChildResumes()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.007"/>
+  <testcase name="wireDecodedEmptyDataCountsTowardPausedFrameLimitAndReleasesOnClose()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.037"/>
+  <testcase name="closingOneOfTwoPausedChildrenKeepsParentPaused()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.003"/>
+  <system-out><![CDATA[16:21:36.242 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.242 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.251 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.261 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.262 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+16:21:36.262 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.262 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.262 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.262 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.264 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.264 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.265 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.265 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.265 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+16:21:36.265 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.265 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=CLOSE(init), data=EmptyByteBufBE), 0B
+16:21:36.265 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.266 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] WRITE, MplexFrame(id=test/0/true, flag=CLOSE(init), data=EmptyByteBufBE), 0B
+16:21:36.266 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] FLUSH
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelRead
+MuxHandlerAbstractTest.channelReadComplete
+MuxHandlerAbstractTest.userEventTriggered: io.libp2p.etc.util.netty.mux.RemoteWriteClosed@17d2b075
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.277 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+16:21:36.277 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.277 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.278 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.278 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.278 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.278 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/1/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/1/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 44                                              |D               |
++--------+-------------------------------------------------+----------------+
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.279 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=RESET(init), data=EmptyByteBufBE), 0B
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.280 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.281 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.282 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.282 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.282 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.282 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+16:21:36.282 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+MuxHandlerAbstractTest.channelRead
+MuxHandlerAbstractTest.channelReadComplete
+16:21:36.282 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.283 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.283 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.284 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.284 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.284 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.284 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.289 [pool-171-thread-1] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+MuxHandlerAbstractTest.channelRead
+16:21:36.290 [pool-171-thread-1] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+MuxHandlerAbstractTest.channelReadComplete
+16:21:36.291 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 44                                              |D               |
++--------+-------------------------------------------------+----------------+
+16:21:36.291 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+MuxHandlerAbstractTest.channelRead
+MuxHandlerAbstractTest.channelReadComplete
+16:21:36.291 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.292 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.292 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.309 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.309 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 22                                              |"               |
++--------+-------------------------------------------------+----------------+
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: MplexFrame(id=test/0/true, flag=DATA(init), data=UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 1, cap: 256)), 1B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 44                                              |D               |
++--------+-------------------------------------------------+----------------+
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+MuxHandlerAbstractTest.channelRead
+MuxHandlerAbstractTest.channelRead
+MuxHandlerAbstractTest.channelReadComplete
+16:21:36.310 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.311 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.312 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.313 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.314 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.315 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.317 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.317 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/1/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.317 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.318 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.318 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.318 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.320 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.320 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.320 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 00 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.320 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.321 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.326 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.327 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.328 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 02 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.350 [Test worker] [?[33mWARN?[m] io.libp2p.etc.util.netty.mux.AbstractMuxHandler - Paused child test/0/false inbound queue exceeded: attempted 65 frames and 0 bytes; limits are 64 frames and 1024 bytes; resetting the stream
+16:21:36.351 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] WRITE: 2B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 05 00                                           |..              |
++--------+-------------------------------------------------+----------------+
+16:21:36.351 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] FLUSH
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.351 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.356 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+16:21:36.357 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.357 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+16:21:36.358 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] REGISTERED
+16:21:36.358 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] ACTIVE
+16:21:36.358 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.359 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.359 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/1/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+New child channel created
+MuxHandlerAbstractTest.handlerAdded
+MuxHandlerAbstractTest.channelRegistered
+MuxHandlerAbstractTest.channelActive
+16:21:36.359 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.359 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ, MplexFrame(id=test/0/true, flag=RESET(init), data=EmptyByteBufBE), 0B
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.359 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] READ COMPLETE
+16:21:36.360 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/255.255.255.255:777 - R:/255.255.255.255:255] CLOSE
+MuxHandlerAbstractTest.channelInactive
+MuxHandlerAbstractTest.channelUnregistered
+MuxHandlerAbstractTest.handlerRemoved
+16:21:36.360 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] INACTIVE
+16:21:36.360 [Test worker] [?[1;31mERROR?[m] io.netty.handler.logging.LoggingHandler - [id: 0xtest, L:/0.0.0.0:777 ! R:/255.255.255.255:255] UNREGISTERED
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

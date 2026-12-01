@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.libp2p.protocol.PingSchedulerReplacementTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:21:37.724Z" hostname="95a81c02f568" time="0.064">
+  <properties/>
+  <testcase name="replacing the public timeout scheduler preserves each live root()" classname="io.libp2p.protocol.PingSchedulerReplacementTest" time="0.064"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

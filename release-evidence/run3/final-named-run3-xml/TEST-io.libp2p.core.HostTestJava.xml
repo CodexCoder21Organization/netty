@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.libp2p.core.HostTestJava" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:21:19.482Z" hostname="95a81c02f568" time="2.25">
+  <properties/>
+  <testcase name="largePing()" classname="io.libp2p.core.HostTestJava" time="2.25"/>
+  <system-out><![CDATA[Client started
+Server started
+Ping stream created
+Ping controller created
+Ping is 25
+Ping is 23
+Ping is 22
+Ping is 29
+Ping is 19
+Ping is 7
+Ping is 25
+Ping is 12
+Ping is 18
+Ping is 14
+Ping stream closed
+Client stopped
+Server stopped
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

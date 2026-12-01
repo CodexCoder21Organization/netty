@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.libp2p.mux.yamux.YamuxResumeAtFrameBoundRePauseTcpTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:21:37.451Z" hostname="95a81c02f568" time="0.126">
+  <properties/>
+  <testcase name="callbackPauseWhileDrainingLeavesRoomForTheArrivingFrame()" classname="io.libp2p.mux.yamux.YamuxResumeAtFrameBoundRePauseTcpTest" time="0.106"/>
+  <testcase name="callbackPauseWhileDrainingLeavesRoomForTheArrivingFrameWhenMergeIsDeclined()" classname="io.libp2p.mux.yamux.YamuxResumeAtFrameBoundRePauseTcpTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

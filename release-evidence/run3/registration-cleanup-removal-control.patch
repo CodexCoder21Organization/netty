@@ -1,0 +1,13 @@
+diff --git a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+index b9ba6b96..f8060f5f 100644
+--- a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
++++ b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+@@ -55,7 +55,7 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
+             stream.pushHandler(handler)
+         } catch (failure: Throwable) {
+             try {
+-                handler.onClosed(stream)
++                handler.activeFuture.completeExceptionally(ConnectionClosedException())
+             } catch (cleanupFailure: Throwable) {
+                 if (cleanupFailure !== failure) failure.addSuppressed(cleanupFailure)
+             }
