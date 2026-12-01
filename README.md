@@ -6,4 +6,4 @@ Netty was built from the merged maintenance commit b281511e924c5c1370698569b90db
 
 Command: `jvm-run.sh ./mvnw -B -ntp -pl transport -am -Dtest=DefaultChannelPipelineAutoReadTest,NioShutdownReentryTest,NioEventLoopTest -Dsurefire.failIfNoSpecifiedTests=false package`
 
-Publication and libp2p tests are in progress; no completion is claimed by this checkpoint.
+Netty publication completed and both downloaded files match the local build byte for byte; exact URLs, SHA-256 values and source commit are in netty-publication.json. Publisher 0.0.6 used the HTTP API after both version URLs returned 404. Libp2p validation is still in progress, so the overall handoff remains open.

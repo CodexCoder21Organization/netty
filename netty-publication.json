@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-01T04:03:18.069288+00:00",
+  "source": "b281511e924c5c1370698569b90db8c65c7fe0db",
+  "coordinate": "io.netty:netty-transport:4.2.10.3-codexcoder21-auto-read",
+  "files": {
+    "jar": {
+      "url": "https://kotlin.directory/io/netty/netty-transport/4.2.10.3-codexcoder21-auto-read/netty-transport-4.2.10.3-codexcoder21-auto-read.jar",
+      "sha256": "ba092eca352f5956bc3582f6fb8eec81139a33f73e0381157a7323e1c4d859b5",
+      "bytes": 558773,
+      "matches_local": true
+    },
+    "pom": {
+      "url": "https://kotlin.directory/io/netty/netty-transport/4.2.10.3-codexcoder21-auto-read/netty-transport-4.2.10.3-codexcoder21-auto-read.pom",
+      "sha256": "4b8fc6fb4f39b2eeba1e27ea3a53fc1b6aa1f2f01dd05a421386e18c4101d83b",
+      "bytes": 3517,
+      "matches_local": true
+    }
+  }
+}
