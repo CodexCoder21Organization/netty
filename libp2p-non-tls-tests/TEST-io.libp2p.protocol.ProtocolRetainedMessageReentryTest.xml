@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.protocol.ProtocolRetainedMessageReentryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:20:43.475Z" hostname="95a81c02f568" time="0.003">
+  <testcase name="nested callbacks each retain exactly their own reference()" classname="io.libp2p.protocol.ProtocolRetainedMessageReentryTest" time="0.003" />
+  </testsuite>

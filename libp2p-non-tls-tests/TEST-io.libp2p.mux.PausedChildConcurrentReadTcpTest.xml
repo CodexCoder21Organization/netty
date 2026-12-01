@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.PausedChildConcurrentReadTcpTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:20:38.210Z" hostname="95a81c02f568" time="0.245">
+  <testcase name="[1] mplex" classname="io.libp2p.mux.PausedChildConcurrentReadTcpTest" time="0.183" />
+  <testcase name="[2] yamux" classname="io.libp2p.mux.PausedChildConcurrentReadTcpTest" time="0.061" />
+  </testsuite>

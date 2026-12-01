@@ -1,0 +1,116 @@
+{
+  "source": "a4c1bcff220be846de4bbce129f8f692d842138e",
+  "coordinate": "community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-55",
+  "pom_sha256": "bed0babee1af73c405ac88d2edc21cacd022f1115846bffd05d464af77836535",
+  "netty_dependencies": [
+    {
+      "artifactId": "netty-common",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "compile"
+    },
+    {
+      "artifactId": "netty-buffer",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "compile"
+    },
+    {
+      "artifactId": "netty-transport",
+      "version": "4.2.10.3-codexcoder21-auto-read",
+      "classifier": null,
+      "scope": "compile"
+    },
+    {
+      "artifactId": "netty-handler",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-http",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-protobuf",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-transport-classes-epoll",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-native-quic",
+      "version": "4.2.10.Final",
+      "classifier": null,
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-native-quic",
+      "version": "4.2.10.Final",
+      "classifier": "linux-x86_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-native-quic",
+      "version": "4.2.10.Final",
+      "classifier": "linux-aarch_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-native-quic",
+      "version": "4.2.10.Final",
+      "classifier": "osx-x86_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-native-quic",
+      "version": "4.2.10.Final",
+      "classifier": "osx-aarch_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-codec-native-quic",
+      "version": "4.2.10.Final",
+      "classifier": "windows-x86_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-tcnative-boringssl-static",
+      "version": "2.0.76.Final",
+      "classifier": "linux-x86_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-tcnative-boringssl-static",
+      "version": "2.0.76.Final",
+      "classifier": "linux-aarch_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-tcnative-boringssl-static",
+      "version": "2.0.76.Final",
+      "classifier": "osx-x86_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-tcnative-boringssl-static",
+      "version": "2.0.76.Final",
+      "classifier": "osx-aarch_64",
+      "scope": "runtime"
+    },
+    {
+      "artifactId": "netty-tcnative-boringssl-static",
+      "version": "2.0.76.Final",
+      "classifier": "windows-x86_64",
+      "scope": "runtime"
+    }
+  ],
+  "published": false
+}

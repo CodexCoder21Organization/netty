@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.yamux.YamuxHandlerTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:20:40.810Z" hostname="95a81c02f568" time="0.316">
+  <testcase name="closingParentReleasesPausedChildPayload()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.005" />
+  <testcase name="remoteEndWaitsForPausedDataEvenAfterLocalDisconnect()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.011" />
+  <testcase name="closingParentReleasesEveryPausedChildPayload()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.006" />
+  <testcase name="closingPausedChildReleasesUndeliveredPayloadAndRestoresParentReads()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.004" />
+  <testcase name="pausingAndResumingChildPreservesAnAlreadyPausedParent()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.004" />
+  <testcase name="crossThreadPauseAllowsOnlyTheAlreadyInFlightPayload()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.036" />
+  <testcase name="childChannelPausesInboundDeliveryUntilAutoReadResumes()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.002" />
+  <testcase name="[1] reset" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.086" />
+  <testcase name="[2] child close" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.025" />
+  <testcase name="[3] parent close" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.017" />
+  <testcase name="concurrentPauseResumeOfOneChildNeverTouchesParentOrSibling()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.047" />
+  <testcase name="finOnDataFrameFollowsPausedPayload()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.006" />
+  <testcase name="resettingPausedChildDoesNotReturnReceiveWindowCredit()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.017" />
+  <testcase name="closingPausedChildWithQueuedWindowReleasesItAndLeavesSiblingFlowing()" classname="io.libp2p.mux.yamux.YamuxHandlerTest" time="0.021" />
+  </testsuite>

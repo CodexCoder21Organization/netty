@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.mplex.MplexHandlerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:20:39.617Z" hostname="95a81c02f568" time="0.785">
+  <testcase name="closingParentReleasesPausedChildPayload()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.64" />
+  <testcase name="remoteEndWaitsForPausedDataEvenAfterLocalDisconnect()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.018" />
+  <testcase name="closingParentReleasesEveryPausedChildPayload()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.008" />
+  <testcase name="closingPausedChildReleasesUndeliveredPayloadAndRestoresParentReads()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.005" />
+  <testcase name="pausingAndResumingChildPreservesAnAlreadyPausedParent()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.004" />
+  <testcase name="crossThreadPauseAllowsOnlyTheAlreadyInFlightPayload()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.016" />
+  <testcase name="childChannelPausesInboundDeliveryUntilAutoReadResumes()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.008" />
+  <testcase name="pausedChildStopsParentReadsUntilEveryPausedChildResumes()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.006" />
+  <testcase name="wireDecodedEmptyDataCountsTowardPausedFrameLimitAndReleasesOnClose()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.068" />
+  <testcase name="closingOneOfTwoPausedChildrenKeepsParentPaused()" classname="io.libp2p.mux.mplex.MplexHandlerTest" time="0.004" />
+  </testsuite>
