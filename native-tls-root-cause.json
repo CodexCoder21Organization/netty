@@ -1,0 +1,19 @@
+{
+  "upstream_fix": "https://github.com/netty/netty-tcnative/commit/29ca2945144dfae99b5fb913c9b44a3c933d5cc6",
+  "status_source": "https://github.com/apache/apr/blob/1.7.x/include/apr_errno.h",
+  "APR_ENOTIMPL": 70023,
+  "artifacts": {
+    "2.0.76.Final": {
+      "coordinate": "io.netty:netty-tcnative-boringssl-static:2.0.76.Final:linux-aarch_64",
+      "sha256_native_so": "50692fa4ff93cd688c63ebeed9111f10c0f21c9b505e8cfd3012b2404474b398",
+      "library_bytes": 2802008,
+      "rwlock_implementation": "constant APR_ENOTIMPL return"
+    },
+    "2.0.77.Final": {
+      "coordinate": "io.netty:netty-tcnative-boringssl-static:2.0.77.Final:linux-aarch_64",
+      "sha256_native_so": "b97c3d8543c5c7a5083bc000acb55421d39b8bfbb86af05f167e61d1376eed39",
+      "library_bytes": 2802168,
+      "rwlock_implementation": "calls pthread_rwlock_init"
+    }
+  }
+}

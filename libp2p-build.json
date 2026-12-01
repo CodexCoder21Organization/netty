@@ -1,7 +1,7 @@
 {
-  "source": "a4c1bcff220be846de4bbce129f8f692d842138e",
+  "source": "41f3064dc06b706013d366c1d557d40caaf590b1",
   "coordinate": "community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-55",
-  "pom_sha256": "bed0babee1af73c405ac88d2edc21cacd022f1115846bffd05d464af77836535",
+  "published": false,
   "netty_dependencies": [
     {
       "artifactId": "netty-common",
@@ -83,34 +83,33 @@
     },
     {
       "artifactId": "netty-tcnative-boringssl-static",
-      "version": "2.0.76.Final",
+      "version": "2.0.77.Final",
       "classifier": "linux-x86_64",
       "scope": "runtime"
     },
     {
       "artifactId": "netty-tcnative-boringssl-static",
-      "version": "2.0.76.Final",
+      "version": "2.0.77.Final",
       "classifier": "linux-aarch_64",
       "scope": "runtime"
     },
     {
       "artifactId": "netty-tcnative-boringssl-static",
-      "version": "2.0.76.Final",
+      "version": "2.0.77.Final",
       "classifier": "osx-x86_64",
       "scope": "runtime"
     },
     {
       "artifactId": "netty-tcnative-boringssl-static",
-      "version": "2.0.76.Final",
+      "version": "2.0.77.Final",
       "classifier": "osx-aarch_64",
       "scope": "runtime"
     },
     {
       "artifactId": "netty-tcnative-boringssl-static",
-      "version": "2.0.76.Final",
+      "version": "2.0.77.Final",
       "classifier": "windows-x86_64",
       "scope": "runtime"
     }
-  ],
-  "published": false
+  ]
 }

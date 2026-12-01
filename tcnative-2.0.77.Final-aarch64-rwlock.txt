@@ -1,0 +1,41 @@
+
+/home/leslie/.claude/lane-scratch-hf1130/out/q047/tcnative-2.0.77.Final-linux-aarch64.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000171080 <apr_thread_rwlock_create>:
+  171080:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+  171084:	910003fd 	mov	x29, sp
+  171088:	a90153f3 	stp	x19, x20, [sp, #16]
+  17108c:	aa0103f4 	mov	x20, x1
+  171090:	f90013f5 	str	x21, [sp, #32]
+  171094:	aa0003f5 	mov	x21, x0
+  171098:	aa0103e0 	mov	x0, x1
+  17109c:	d2800801 	mov	x1, #0x40                  	// #64
+  1710a0:	9400033c 	bl	171d90 <apr_palloc>
+  1710a4:	aa0003f3 	mov	x19, x0
+  1710a8:	f8008414 	str	x20, [x0], #8
+  1710ac:	d2800001 	mov	x1, #0x0                   	// #0
+  1710b0:	97facb48 	bl	23dd0 <pthread_rwlock_init@plt>
+  1710b4:	2a0003f4 	mov	w20, w0
+  1710b8:	35000120 	cbnz	w0, 1710dc <apr_thread_rwlock_create+0x5c>
+  1710bc:	b0000723 	adrp	x3, 256000 <v3_issuer_alt_name+0x18>
+  1710c0:	aa1303e1 	mov	x1, x19
+  1710c4:	f9400260 	ldr	x0, [x19]
+  1710c8:	90000002 	adrp	x2, 171000 <apr_thread_mutex_unlock+0x80>
+  1710cc:	f946f863 	ldr	x3, [x3, #3568]
+  1710d0:	9101c042 	add	x2, x2, #0x70
+  1710d4:	94000827 	bl	173170 <apr_pool_cleanup_register>
+  1710d8:	f90002b3 	str	x19, [x21]
+  1710dc:	2a1403e0 	mov	w0, w20
+  1710e0:	a94153f3 	ldp	x19, x20, [sp, #16]
+  1710e4:	f94013f5 	ldr	x21, [sp, #32]
+  1710e8:	a8c37bfd 	ldp	x29, x30, [sp], #48
+  1710ec:	d65f03c0 	ret
+
+Disassembly of section .fini:

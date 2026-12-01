@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.ChildReadPauseTcpTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:43:48.625Z" hostname="95a81c02f568" time="1.058">
+  <testcase name="[1] mplex" classname="io.libp2p.mux.ChildReadPauseTcpTest" time="0.276" />
+  <testcase name="[2] yamux" classname="io.libp2p.mux.ChildReadPauseTcpTest" time="0.021" />
+  <testcase name="mplex, fragmented transport reads=false" classname="io.libp2p.mux.ChildReadPauseTcpTest" time="0.255" />
+  <testcase name="yamux, fragmented transport reads=false" classname="io.libp2p.mux.ChildReadPauseTcpTest" time="0.033" />
+  <testcase name="mplex, fragmented transport reads=true" classname="io.libp2p.mux.ChildReadPauseTcpTest" time="0.047" />
+  <testcase name="yamux, fragmented transport reads=true" classname="io.libp2p.mux.ChildReadPauseTcpTest" time="0.019" />
+  </testsuite>

@@ -1,0 +1,9 @@
+{
+  "source": "9e8215d249d14ccde75c3d186531a2af591eddd5",
+  "tests": 10,
+  "failures": 10,
+  "errors": 0,
+  "skips": 0,
+  "retries": 0,
+  "note": "Unfixed deterministic wire-fragment experiment; not a passing regression."
+}

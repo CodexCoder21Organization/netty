@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.protocol.ProtocolRetainedMessageCloseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:43:53.125Z" hostname="95a81c02f568" time="0.008">
+  <testcase name="a callback can retain a message while closing its stream()" classname="io.libp2p.protocol.ProtocolRetainedMessageCloseTest" time="0.008" />
+  </testsuite>

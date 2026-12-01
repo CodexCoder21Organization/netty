@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.yamux.PausedYamuxMergedBackingStorageTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:43:51.345Z" hostname="95a81c02f568" time="0.081">
+  <testcase name="mergedPausedPayloadsOwnExactlyTheirBytesWhenInputsAreSharedWithASibling()" classname="io.libp2p.mux.yamux.PausedYamuxMergedBackingStorageTest" time="0.081" />
+  </testsuite>

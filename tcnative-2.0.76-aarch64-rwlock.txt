@@ -1,0 +1,16 @@
+
+/home/leslie/.claude/lane-scratch-hf1130/out/q047/tcnative-2.0.76-linux-aarch64.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000170f70 <apr_thread_rwlock_create>:
+  170f70:	528230e0 	mov	w0, #0x1187                	// #4487
+  170f74:	72a00020 	movk	w0, #0x1, lsl #16
+  170f78:	d65f03c0 	ret
+
+Disassembly of section .fini:

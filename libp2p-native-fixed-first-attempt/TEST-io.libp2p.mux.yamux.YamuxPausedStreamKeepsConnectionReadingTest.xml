@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.yamux.YamuxPausedStreamKeepsConnectionReadingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:43:52.644Z" hostname="95a81c02f568" time="0.206">
+  <testcase name="closingAPausedStreamWithQueuedDataKeepsTheConnectionReading()" classname="io.libp2p.mux.yamux.YamuxPausedStreamKeepsConnectionReadingTest" time="0.079" />
+  <testcase name="pausedStreamDoesNotStopSiblingDataOrNewStreamNegotiation()" classname="io.libp2p.mux.yamux.YamuxPausedStreamKeepsConnectionReadingTest" time="0.046" />
+  <testcase name="pausedStreamReceivingManySmallFramesStaysOpenWithoutPausingTheConnection()" classname="io.libp2p.mux.yamux.YamuxPausedStreamKeepsConnectionReadingTest" time="0.078" />
+  </testsuite>

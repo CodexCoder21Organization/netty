@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="io.libp2p.mux.ChildPauseSiblingStreamTcpTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:43:47.545Z" hostname="95a81c02f568" time="0.801">
+  <testcase name="yamuxPausedChildDoesNotStallSiblingStreamOnTheSameConnection()" classname="io.libp2p.mux.ChildPauseSiblingStreamTcpTest" time="0.521" />
+  <testcase name="mplexPausedChildStillHoldsSiblingStreamUntilResume()" classname="io.libp2p.mux.ChildPauseSiblingStreamTcpTest" time="0.143" />
+  <testcase name="yamuxPausedChildAtItsFullWindowWithholdsOnlyItsOwnCreditAndResumesInOrder()" classname="io.libp2p.mux.ChildPauseSiblingStreamTcpTest" time="0.077" />
+  <testcase name="yamuxConcurrentPauseResumeOfOneChildNeverStallsSiblingAndKeepsItsOwnOrder()" classname="io.libp2p.mux.ChildPauseSiblingStreamTcpTest" time="0.059" />
+  </testsuite>
