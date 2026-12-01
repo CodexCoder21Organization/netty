@@ -1,0 +1,13 @@
+diff --git a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+index b9ba6b96..4f20c376 100644
+--- a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
++++ b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+@@ -72,7 +72,7 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
+ 
+     open inner class PingResponder : ProtocolMessageHandler<ByteBuf>, PingController {
+         override fun onMessage(stream: Stream, msg: ByteBuf) {
+-            stream.writeAndFlush(msg.retain())
++            stream.writeAndFlush(msg)
+         }
+ 
+         override fun ping(): CompletableFuture<Long> {
