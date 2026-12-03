@@ -6,8 +6,8 @@ Triage in progress - started 2026-12-03 12:42 UTC.
 
 ## Plan
 - [completed] Read the full handoff and re-verify every linked PR/ref, recent activity, default-branch equivalents, and publication claims. Record triage within 20 minutes.
-- [in progress] Deliver one useful independently reviewable piece, or a findings document that settles the remaining question.
-- [pending] Record exact evidence, remaining dispatchable work, and replacement handoff if needed.
+- [completed] Deliver one useful independently reviewable piece, or a findings document that settles the remaining question.
+- [completed] Record exact evidence, remaining dispatchable work, and replacement handoff if needed.
 
 ## Constraints
 No handoff CLI, questions, delegation, merge, enqueue, publish, deploy, close, branch deletion, CI rerun/cancellation, or repository-settings changes. Fresh clones only. No full local suite. Follow current work-item build routing.
@@ -91,3 +91,30 @@ Read in full: Code Review Red Flags, Engineering Philosophy, Testing Architectur
 - Existing HostTestJava cleanup requirement: REFUTED as remaining work by merged https://github.com/CodexCoder21Organization/jvm-libp2p/pull/111.
 - Publication / consumer adoption / approvals: REMAINING under the brief's permitted one-piece scope; no action authorized here.
 - Replacement handoff: being written to the specified local files for orchestrator application; no handoff CLI used.
+
+## FINAL
+Verdict: CONTINUE. Session deliverable complete: evidence-backed findings refute the saved PR_READY claim and identify the missing different-size Ping case. The handoff itself remains open; no fix, merge or release readiness is claimed.
+
+Delivered:
+- Evidence branch https://github.com/CodexCoder21Organization/netty/tree/wip/J91-release-evidence at 4a3547151ff26c975287c34e295ffd85fc026dfb, confirmed by git ls-remote. No PR and no CI run on this evidence-only branch. It contains the runner XML/full log/census, re-counted historical controls, compilation-exit logs/thread dump, complete diagnostic findings and the proposed regression patch (not compiled/run).
+- Existing release https://github.com/CodexCoder21Organization/jvm-libp2p/pull/90 remains OPEN at 49c64c68f055b1bc550f36e9823da3e9606437d4, required bld-build FAILURE: https://github.com/CodexCoder21Organization/jvm-libp2p/actions/runs/46690589717/job/142796582023 . This PR was not updated.
+- Complete ASCII replacement handoff: J91-handoff-new.md; title/summary: J91-handoff-title.txt, both in the requested output directory. Original Design decisions in force carried forward verbatim. The orchestrator applies them; no hf/handoff-cli command was run.
+
+Verified and method:
+- All handoff-linked PRs/refs and last available activity through GraphQL plus git ls-remote; fetched develop and checked merged ownership-fix ancestry. No recent collision.
+- Required runner per-test XML, not summary alone: precisely the TCP/TLS-phase and QUIC 500-byte Ping failures; all other native cases passed. Historical 155-case and three-control claims independently parsed from XML.
+- Fresh Netty .3 downloads match both recorded SHA-256 hashes and sizes; proposed libp2p snapshot-55 JAR/POM remain 404.
+- HostTestJava cleanup is already merged through https://github.com/CodexCoder21Organization/jvm-libp2p/pull/111; current develop's required native check is green.
+- One targeted local run stopped in Kotlin compilation with daemon disappearance before any test record. It is NOT a red reproduction or a green validation. No new test was executed, no fix was made, and no CI was started/waited on.
+
+Every existing-test edit: NONE. No assertion, timeout, iteration, workload or resource allocation was changed. The new test draft was removed from the source checkout and retained only as an explicitly unverified evidence patch.
+
+Obstacles: initial shared REST exhaustion (used GraphQL/git until reset); rg absent (used find/grep); local git identity missing (set it and restarted the rebase cleanly); Gradle daemon disappeared while compiling (recorded complete logs/dump without claiming an unproved exit cause). No retries, timeout/heap increases or auto-merging challenge report. Source checkout and evidence checkout are clean; private build outputs removed; recorded processes 519038/519106 and all tool sessions have exited. No timers or delegates were started.
+
+Remaining dispatchable work:
+1. Run the proposed public mismatch-size regression to an actual assertion-red per-test record on the release source, including the unchanged two existing 1,000-ping paths. Use the current work item's routing; the first local build produced no test record.
+2. Correct responder size dependence while preserving initiator framing and write retention; prove green and reverted red. Preserve the split/held-write scenarios and rerun the original retain-removal control if either fixture changes. Finish adjacent regressions and independent reviews, then update the release PR and start its required check.
+3. Orchestrator: review the resulting PR/CI and make the merge decision. Do not approve the current failed head based on the old 155-case census, and do not require matching endpoint sizes by changing existing tests.
+4. After approved merge, orchestrator-authorized publication under a still-unused coordinate, then fresh consumer mediation/bootstrap proof and consumer pin PRs. Refresh the obsolete snapshot-42 publishing script first. No deployment is required.
+
+Orchestrator decisions: accept this diagnostic finding as the delivered small piece and dispatch the listed test/fix experiment. There is no product-contract question that needs owner clarification; preserve the existing tested ability for a default responder to echo custom-size caller requests. Do not close the handoff as complete.
