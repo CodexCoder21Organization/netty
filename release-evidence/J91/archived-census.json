@@ -1,0 +1,146 @@
+[
+  {
+    "folder": "fragment-only-red",
+    "classes": 1,
+    "tests": 10,
+    "failures": 10,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": [
+      "repetition 1 of 10",
+      "repetition 2 of 10",
+      "repetition 3 of 10",
+      "repetition 4 of 10",
+      "repetition 5 of 10",
+      "repetition 6 of 10",
+      "repetition 7 of 10",
+      "repetition 8 of 10",
+      "repetition 9 of 10",
+      "repetition 10 of 10"
+    ]
+  },
+  {
+    "folder": "framing-green-gate-red-xml",
+    "classes": 2,
+    "tests": 20,
+    "failures": 10,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": [
+      "repetition 1 of 10",
+      "repetition 2 of 10",
+      "repetition 3 of 10",
+      "repetition 4 of 10",
+      "repetition 5 of 10",
+      "repetition 6 of 10",
+      "repetition 7 of 10",
+      "repetition 8 of 10",
+      "repetition 9 of 10",
+      "repetition 10 of 10"
+    ]
+  },
+  {
+    "folder": "size-and-handler-red-xml",
+    "classes": 2,
+    "tests": 12,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": [
+      "a binding can configure later streams without changing an existing stream size()",
+      "a sole failed registration returns its captured scheduler()"
+    ]
+  },
+  {
+    "folder": "ping-all-green-xml",
+    "classes": 4,
+    "tests": 32,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": []
+  },
+  {
+    "folder": "retain-removal-red-xml",
+    "classes": 1,
+    "tests": 10,
+    "failures": 10,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": [
+      "repetition 1 of 10",
+      "repetition 2 of 10",
+      "repetition 3 of 10",
+      "repetition 4 of 10",
+      "repetition 5 of 10",
+      "repetition 6 of 10",
+      "repetition 7 of 10",
+      "repetition 8 of 10",
+      "repetition 9 of 10",
+      "repetition 10 of 10"
+    ]
+  },
+  {
+    "folder": "framing-removal-red-xml",
+    "classes": 3,
+    "tests": 26,
+    "failures": 24,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": [
+      "repetition 1 of 10",
+      "repetition 2 of 10",
+      "repetition 3 of 10",
+      "repetition 4 of 10",
+      "repetition 5 of 10",
+      "repetition 6 of 10",
+      "repetition 7 of 10",
+      "repetition 8 of 10",
+      "repetition 9 of 10",
+      "repetition 10 of 10",
+      "repetition 1 of 10",
+      "repetition 2 of 10",
+      "repetition 3 of 10",
+      "repetition 4 of 10",
+      "repetition 5 of 10",
+      "repetition 6 of 10",
+      "repetition 7 of 10",
+      "repetition 8 of 10",
+      "repetition 9 of 10",
+      "repetition 10 of 10",
+      "[1] 32",
+      "[2] 204800",
+      "[1] 32",
+      "[2] 204800"
+    ]
+  },
+  {
+    "folder": "registration-cleanup-removal-red-xml",
+    "classes": 1,
+    "tests": 6,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": [
+      "concurrent failed protocol registrations release their scheduler references without affecting a sibling()",
+      "a sole failed registration returns its captured scheduler()"
+    ]
+  },
+  {
+    "folder": "final-named-run3-xml",
+    "classes": 43,
+    "tests": 155,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "retry_records": 0,
+    "failed": []
+  }
+]
