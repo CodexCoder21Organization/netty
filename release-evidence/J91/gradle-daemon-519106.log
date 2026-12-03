@@ -1,0 +1,64 @@
+2026-12-03T12:50:02.731+0000 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonMain] Assuming the daemon was started with following jvm opts: [-XX:MaxMetaspaceSize=368m, -Xmx2G, -Dfile.encoding=UTF-8, -Duser.country, -Duser.language=en, -Duser.variant]
+2026-12-03T12:50:03.442+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface eth0
+2026-12-03T12:50:03.443+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-03T12:50:03.444+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /172.17.0.14
+2026-12-03T12:50:03.445+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface lo
+2026-12-03T12:50:03.448+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? true
+2026-12-03T12:50:03.448+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /0:0:0:0:0:0:0:1%lo
+2026-12-03T12:50:03.448+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /127.0.0.1
+2026-12-03T12:50:03.642+0000 [INFO] [org.gradle.launcher.daemon.server.Daemon] start() called on daemon - DefaultDaemonContext[uid=cb5432bf-ab62-48a1-9153-ec4191831bbf,javaHome=/usr/lib/jvm/temurin-21-jdk-amd64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/home/lynn/.gradle/daemon,pid=519106,idleTimeout=120000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=368m,-Xmx2G,-Dfile.encoding=UTF-8,-Duser.country,-Duser.language=en,-Duser.variant]
+2026-12-03T12:50:03.725+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpIncomingConnector] Listening on [da4e77a1-7120-483b-bde2-302952f623c0 port:35407, addresses:[localhost/127.0.0.1]].
+2026-12-03T12:50:03.760+0000 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Daemon starting at: Thu Dec 03 12:50:03 UTC 2026, with address: [da4e77a1-7120-483b-bde2-302952f623c0 port:35407, addresses:[localhost/127.0.0.1]]
+2026-12-03T12:50:03.760+0000 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertising the daemon address to the clients: [da4e77a1-7120-483b-bde2-302952f623c0 port:35407, addresses:[localhost/127.0.0.1]]
+2026-12-03T12:50:03.761+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertised daemon context: DefaultDaemonContext[uid=cb5432bf-ab62-48a1-9153-ec4191831bbf,javaHome=/usr/lib/jvm/temurin-21-jdk-amd64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/home/lynn/.gradle/daemon,pid=519106,idleTimeout=120000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=368m,-Xmx2G,-Dfile.encoding=UTF-8,-Duser.country,-Duser.language=en,-Duser.variant]
+2026-12-03T12:50:03.765+0000 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Storing daemon address: [da4e77a1-7120-483b-bde2-302952f623c0 port:35407, addresses:[localhost/127.0.0.1]], context: DefaultDaemonContext[uid=cb5432bf-ab62-48a1-9153-ec4191831bbf,javaHome=/usr/lib/jvm/temurin-21-jdk-amd64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/home/lynn/.gradle/daemon,pid=519106,idleTimeout=120000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=368m,-Xmx2G,-Dfile.encoding=UTF-8,-Duser.country,-Duser.language=en,-Duser.variant]
+2026-12-03T12:50:03.787+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-03T12:50:03.796+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-03T12:50:03.799+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-03T12:50:03.803+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-03T12:50:03.804+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-03T12:50:03.811+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-03T12:50:03.812+0000 [LIFECYCLE] [org.gradle.launcher.daemon.server.Daemon] Daemon server started.
+2026-12-03T12:50:03.814+0000 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonStartupCommunication] Completed writing the daemon greeting. Closing streams...
+2026-12-03T12:50:03.844+0000 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] stopOnExpiration() called on daemon
+2026-12-03T12:50:03.853+0000 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] awaitExpiration() called on daemon
+2026-12-03T12:50:03.855+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-03T12:50:03.938+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpIncomingConnector] Accepted connection from /127.0.0.1:38908 to /127.0.0.1:35407.
+2026-12-03T12:50:04.103+0000 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 29: received class org.gradle.launcher.daemon.protocol.Build
+2026-12-03T12:50:04.103+0000 [DEBUG] [org.gradle.launcher.daemon.server.DefaultDaemonConnection] thread 29: Received non-IO message from client: Build{id=352bc8a9-dcea-4e58-8b24-a4ca9309fd64, currentDir=/code/ws/J91/workspace/jvm-libp2p}
+2026-12-03T12:50:04.104+0000 [INFO] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Received command: Build{id=352bc8a9-dcea-4e58-8b24-a4ca9309fd64, currentDir=/code/ws/J91/workspace/jvm-libp2p}.
+2026-12-03T12:50:04.105+0000 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Starting executing command: Build{id=352bc8a9-dcea-4e58-8b24-a4ca9309fd64, currentDir=/code/ws/J91/workspace/jvm-libp2p} with connection: socket connection from /127.0.0.1:35407 to /127.0.0.1:38908.
+2026-12-03T12:50:04.130+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: started DaemonCommandExecution[command = Build{id=352bc8a9-dcea-4e58-8b24-a4ca9309fd64, currentDir=/code/ws/J91/workspace/jvm-libp2p}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:35407 to /127.0.0.1:38908] after 0.006583333333333333 minutes of idle
+2026-12-03T12:50:04.131+0000 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as busy, address: [da4e77a1-7120-483b-bde2-302952f623c0 port:35407, addresses:[localhost/127.0.0.1]]
+2026-12-03T12:50:04.131+0000 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [da4e77a1-7120-483b-bde2-302952f623c0 port:35407, addresses:[localhost/127.0.0.1]]
+2026-12-03T12:50:04.132+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-03T12:50:04.133+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-03T12:50:04.134+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-03T12:50:04.135+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-12-03T12:50:04.136+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-03T12:50:04.140+0000 [INFO] [org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy] Daemon is about to start building Build{id=352bc8a9-dcea-4e58-8b24-a4ca9309fd64, currentDir=/code/ws/J91/workspace/jvm-libp2p}. Dispatching build started information...
+2026-12-03T12:50:04.140+0000 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 31: dispatching org.gradle.launcher.daemon.protocol.BuildStarted@7a6c40a6
+2026-12-03T12:50:04.147+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment] Configuring env variables: [PATH, GIT_PAGER, NODE_VERSION, GALLIUM_DRIVER, COREPACK_ENABLE_AUTO_PIN, GH_PAGER, LIBGL_ALWAYS_SOFTWARE, CLAUDE_CODE_ENTRYPOINT, COLORTERM, CLAUDECODE, PWD, CODEX_MANAGED_BY_NPM, SHELL, PAGER, CLAUDE_EFFORT, NoDefaultCurrentDirectoryInExePath, AI_AGENT, OLDPWD, LIBGL_ALWAYS_INDIRECT, LC_ALL, YARN_VERSION, LC_CTYPE, CODEX_SESSION_ID, CODEX_MANAGED_PACKAGE_ROOT, SHLVL, HOST_GID, JAVA_HOME, GIT_EDITOR, TERM, LANG, CLAUDE_CODE_MESSAGING_TOKEN, DISPLAY, CLAUDE_CODE_SESSION_ID, HOST_UID, CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS, CODEX_THREAD_ID, CLAUDE_CODE_SESSION_ATTENDED, NO_COLOR, CLAUDE_CODE_CHILD_SESSION, _, CODEX_CI, CLAUDE_CODE_EXECPATH, CLAUDE_PID, CODEX_TOOL_CALL_ID, CLAUDE_CODE_MESSAGING_SOCKET, GH_TOKEN, HOSTNAME, CODEX_VERSION, HOME]
+2026-12-03T12:50:04.165+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.LogToClient] About to start relaying all logs to the client via the connection.
+2026-12-03T12:50:04.168+0000 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 519106). The daemon log file: /home/lynn/.gradle/daemon/8.14.3/daemon-519106.out.log
+2026-12-03T12:50:04.180+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon] Requesting daemon stop after processing Build{id=352bc8a9-dcea-4e58-8b24-a4ca9309fd64, currentDir=/code/ws/J91/workspace/jvm-libp2p}
+2026-12-03T12:50:04.180+0000 [LIFECYCLE] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Daemon will be stopped at the end of the build 
+2026-12-03T12:50:04.181+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Stop as soon as idle requested. The daemon is busy
+2026-12-03T12:50:04.181+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon stop has been requested. Sleeping until state changes.
+2026-12-03T12:50:04.187+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-12-03T12:50:04.187+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=cb5432bf-ab62-48a1-9153-ec4191831bbf,javaHome=/usr/lib/jvm/temurin-21-jdk-amd64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/home/lynn/.gradle/daemon,pid=519106,idleTimeout=120000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=368m,-Xmx2G,-Dfile.encoding=UTF-8,-Duser.country,-Duser.language=en,-Duser.variant]
+Build configured without Android submodules.
+    To include Android submodules define a valid SDK location with an ANDROID_HOME environment variable 
+    or by setting the sdk.dir path in your project's local properties file local.properties.
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
